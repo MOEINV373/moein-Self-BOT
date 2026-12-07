@@ -718,3 +718,11 @@ One caveat if you extend the code: `Config` is a plain frozen dataclass with no
 redacted `__repr__`, so any `log.debug("%s", cfg)` or f-string you add will
 print `api_hash` and `bearer_token` in full. The `AIClient` does override
 `__repr__` for exactly this reason.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Note that the license covers this source code only. Operating a userbot on your
+own Telegram account is subject to Telegram's Terms of Service, which prohibit
+it; see the warning at the top of this file.
