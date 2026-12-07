@@ -1,0 +1,26 @@
+# Secrets and credentials
+.env
+*.session
+*.session-journal
+
+# Runtime state (machine-specific, regenerated on the VPS)
+state.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node / Wrangler (worker deploys from a separate checkout, but keep local artifacts out)
+node_modules/
+.wrangler/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Local secrets for `wrangler dev`. Never commit these.
+.dev.vars
+.dev.vars.*
+
+# Wrangler artifacts
+node_modules/
+.wrangler/

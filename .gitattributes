@@ -1,0 +1,19 @@
+# Normalize every tracked text file to LF in the index and check it out with
+# LF, regardless of the contributor's core.autocrlf.
+#
+# The deployment target is Ubuntu, where a CRLF is not cosmetic: a \r at the
+# end of a systemd directive makes systemd reject the whole unit, and a \r in
+# install.sh breaks the shebang and every command in it. A repo-local rule
+# makes that guarantee independent of each machine's Git configuration.
+#
+# text=auto leaves genuinely binary files alone. eol=lf is what forces the
+# working tree to LF; text=auto on its own would still let a Windows checkout
+# hand back CRLF.
+* text=auto eol=lf
+
+# Shell and systemd files must be executable-bit independent on Linux; the
+# repo already tracks the exec bit on deploy/install.sh, but name the
+# non-negotiable text types explicitly so a future file cannot be added
+# without the rule.
+*.sh text eol=lf
+*.service text eol=lf

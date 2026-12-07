@@ -1,0 +1,24 @@
+name = "telegram-secretary"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+# Create the namespace first, then paste the printed id below.
+#   npx wrangler kv namespace create CHAT_HISTORY
+[[kv_namespaces]]
+binding = "CHAT_HISTORY"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# Persona for the assistant. Editable without redeploying; keep it short.
+SYSTEM_PROMPT = "You are a warm, concise personal assistant replying in Telegram direct messages. Match the language the person writes in. Keep replies under 150 words unless asked for more. No markdown formatting, no headers, no bullet lists - Telegram renders them as plain text."
+
+# Comma-separated fallback chain. The Worker advances down it on 429/404/403
+# or an empty response, so a quota-exhausted model never fails the user.
+GEMINI_MODELS = "gemini-flash-lite-latest,gemini-flash-latest,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash,gemini-2.0-flash-lite,gemini-pro-latest"
+
+# Fixed-window cap per user, per minute, applied before any LLM call.
+RATE_LIMIT_PER_MINUTE = "30"
+
+# Secrets are NOT here. Set them with:
+#   npx wrangler secret put BEARER_TOKEN
+#   npx wrangler secret put GEMINI_API_KEY
